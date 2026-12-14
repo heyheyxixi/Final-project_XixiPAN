@@ -1,0 +1,197 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "8ccac4d6",
+   "metadata": {},
+   "source": [
+    "# Getting Started with ppdclient\n",
+    "\n",
+    "This notebook demonstrates how to retrieve, clean, and analyze public pension data using ppdclient."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b53c99f9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import ppdclient"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5c11f3fe",
+   "metadata": {},
+   "source": [
+    "## 1. Explore Available Data"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8b78bd8a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ppdclient.list_variables().head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "18b712b7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ppdclient.list_datasets().head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e3321075",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ppdclient.last_update()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "90497110",
+   "metadata": {},
+   "source": [
+    "## 2. Retrieve Pension Data"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "614bc17f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ppdclient.get_dataset(\"pensionplanbasics\").head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "dbb73eaf",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ppdclient.get_variables(\"fy,PlanName,InvestmentReturn_5yr\", 2015, 2020).head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0087bf5b",
+   "metadata": {},
+   "source": [
+    "## 3. Automatic Numeric Type Cleaning"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1bfb53ac",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "raw = ppdclient.get_variables(\"fy,InvestmentReturn_5yr\", 2015, 2020, clean=False)\n",
+    "raw.dtypes"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8c2ad19b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cleaned = ppdclient.get_variables(\"fy,InvestmentReturn_5yr\", 2015, 2020, clean=True)\n",
+    "cleaned.dtypes"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d53626a1",
+   "metadata": {},
+   "source": [
+    "## 4. Search Pension Plans"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ba3f8ea3",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ppdclient.search_plans(name=\"Teachers\", state=\"NY\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "29c114c4",
+   "metadata": {},
+   "source": [
+    "## 5. Convenience Functions"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4d54d7e3",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ppdclient.get_funding(2015, 2020, state=\"NY\").head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3f3d8e63",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "returns = ppdclient.get_investment_returns(2015, 2020, state=\"NY\")\n",
+    "returns.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c52875f5",
+   "metadata": {},
+   "source": [
+    "## 6. Data Analysis and Visualization"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b86f25f7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "annual_returns = returns.groupby(\"fy\")[\"InvestmentReturn_5yr\"].mean()\n",
+    "(annual_returns * 100).plot(kind=\"line\", marker=\"o\", xlabel=\"Fiscal Year\", ylabel=\"Investment Return (%)\", title=\"Average Five-Year Investment Returns in New York\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2590686b",
+   "metadata": {},
+   "source": [
+    "The results represent an unweighted average across pension plans with available data."
+   ]
+  }
+ ],
+ "metadata": {},
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

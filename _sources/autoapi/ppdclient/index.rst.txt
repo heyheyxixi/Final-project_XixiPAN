@@ -1,0 +1,150 @@
+ppdclient
+=========
+
+.. py:module:: ppdclient
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/ppdclient/ppdclient/index
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   ppdclient.__version__
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ppdclient.list_variables
+   ppdclient.list_datasets
+   ppdclient.last_update
+   ppdclient.clean_numeric
+   ppdclient.get_variables
+   ppdclient.get_dataset
+   ppdclient.search_plans
+   ppdclient.get_investment_returns
+   ppdclient.get_funding
+
+
+Package Contents
+----------------
+
+.. py:data:: __version__
+
+.. py:function:: list_variables()
+
+   Retrieve all available variables from the PPD API.
+   Returns a table containing variable names, descriptions,
+   data types, and associated datasets.
+
+
+.. py:function:: list_datasets()
+
+   Retrieve all available datasets from the PPD API.
+   Returns a table containing dataset IDs, table names,
+   and display names.
+
+
+.. py:function:: last_update()
+
+   Retrieve the latest data update information from the PPD API.
+   Returns information about when the data was last updated.
+
+
+.. py:function:: clean_numeric(df, metadata)
+
+   Convert numeric strings to numeric types based on
+   variable metadata while preserving text columns.
+
+
+.. py:function:: get_variables(variables, start_year, end_year, clean=True, plan_ids=None)
+
+   Retrieve selected variables from the PPD API.
+
+   :param variables:
+   :type variables: str - Comma-separated variable names to retrieve.
+   :param start_year:
+   :type start_year: int - Starting fiscal year.
+   :param end_year:
+   :type end_year: int - Ending fiscal year.
+   :param clean:
+   :type clean: bool, optional - Whether to convert numeric strings to numeric types.(Defaults to True.)
+   :param plan_ids:
+   :type plan_ids: list, optional - List of pension plan IDs to filter by.(If None, no plan ID filter is applied.)
+
+   :returns: Pension data containing the selected variables for the specified fiscal years and pension plans.
+   :rtype: pandas.DataFrame
+
+   :raises ValueError: If start_year is greater than end_year or an empty list of plan IDs is provided.
+
+
+.. py:function:: get_dataset(dataset, clean=True, plan_ids=None)
+
+   Retrieve a complete dataset from the PPD API.
+
+   :param dataset:
+   :type dataset: str - Name of the dataset to retrieve.
+   :param clean:
+   :type clean: bool, optional - Whether to convert numeric strings to numeric types.(Defaults to True.)
+   :param plan_ids:
+   :type plan_ids: list, optional - List of pension plan IDs to filter by
+
+   :returns: A DataFrame containing all variables and records from the selected dataset.
+   :rtype: pandas.DataFrame
+
+
+.. py:function:: search_plans(name=None, state=None)
+
+   Search pension plans by name or state.
+
+
+.. py:function:: get_investment_returns(start_year, end_year, name=None, state=None)
+
+   Retrieve five-year investment returns for public pension plans.
+
+   :param start_year:
+   :type start_year: int - Starting fiscal year.
+   :param end_year:
+   :type end_year: int - Ending fiscal year.
+   :param name:
+   :type name: str, optional - Full or partial pension plan name.
+   :param state:
+   :type state: str, optional - State name or abbreviation.
+
+   :returns: Five-year investment return data for the
+             selected pension plans and fiscal years.
+   :rtype: pandas.DataFrame
+
+   :raises ValueError: If no matching pension plans are found.
+
+
+.. py:function:: get_funding(start_year, end_year, name=None, state=None)
+
+   Retrieve pension funding data from the PPD API.
+
+   :param start_year:
+   :type start_year: int - Starting fiscal year.
+   :param end_year:
+   :type end_year: int - Ending fiscal year.
+   :param name:
+   :type name: str, optional - Full or partial pension plan name.
+   :param state:
+   :type state: str, optional - State name or abbreviation.
+
+   :returns: A table containing actuarial assets, actuarial liabilities, and funded ratios for selected pension plans and fiscal years.
+   :rtype: pandas.DataFrame
+
+   :raises ValueError: If no matching pension plans are found.
+
+

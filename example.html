@@ -1,0 +1,1096 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting Started with ppdclient &mdash; ppdclient  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Changelog" href="changelog.html" />
+    <link rel="prev" title="ppdclient" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ppdclient
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Getting Started with ppdclient</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#explore-available-data">1. Explore Available Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#retrieve-pension-data">2. Retrieve Pension Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#automatic-numeric-type-cleaning">3. Automatic Numeric Type Cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#search-pension-plans">4. Search Pension Plans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#convenience-functions">5. Convenience Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-analysis-and-visualization">6. Data Analysis and Visualization</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conduct.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ppdclient</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Getting Started with ppdclient</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/example.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="getting-started-with-ppdclient">
+<h1>Getting Started with ppdclient<a class="headerlink" href="#getting-started-with-ppdclient" title="Link to this heading"></a></h1>
+<p>This notebook demonstrates how to retrieve, clean, and analyze public pension data using ppdclient.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ppdclient</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="explore-available-data">
+<h2>1. Explore Available Data<a class="headerlink" href="#explore-available-data" title="Link to this heading"></a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">list_variables</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>dataset_id</th>
+      <th>dataset_name</th>
+      <th>FieldName</th>
+      <th>DisplayName</th>
+      <th>Description</th>
+      <th>FieldType</th>
+      <th>Length</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>3</td>
+      <td>pensiongasbschedules</td>
+      <td>ActAssets_est</td>
+      <td>NaN</td>
+      <td>Estimated Actuarial Assets. Indicator that act...</td>
+      <td>decimal</td>
+      <td>65,3</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>3</td>
+      <td>pensiongasbschedules</td>
+      <td>ActAssets_GASB</td>
+      <td>Actuarial Assets</td>
+      <td>Actuarial assets measured under traditional GA...</td>
+      <td>decimal</td>
+      <td>65,3</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>pensiongasbschedules</td>
+      <td>ActFundedRatio_est</td>
+      <td>NaN</td>
+      <td>Estimated Actuarial Funded Ratio. Indicator th...</td>
+      <td>decimal</td>
+      <td>65,3</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3</td>
+      <td>pensiongasbschedules</td>
+      <td>ActFundedRatio_GASB</td>
+      <td>Funded Ratio</td>
+      <td>Funded ratio measured under traditional GASB 2...</td>
+      <td>decimal</td>
+      <td>65,5</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>3</td>
+      <td>pensiongasbschedules</td>
+      <td>ActFundedRatio_GASB67</td>
+      <td>GASB 67 Funded Ratio</td>
+      <td>Funded ratio measured under GASB 67 standards....</td>
+      <td>decimal</td>
+      <td>65,5</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>table_name</th>
+      <th>table_display_name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>3</td>
+      <td>pensiongasbschedules</td>
+      <td>Funding</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>4</td>
+      <td>pensiongasbassumptions</td>
+      <td>Assumptions and Methods</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>5</td>
+      <td>pensionincomestatement</td>
+      <td>Income Statement</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>7</td>
+      <td>pensioninvestmentreturn</td>
+      <td>Investment Returns</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>8</td>
+      <td>pensionactuarialcosts</td>
+      <td>Actuarial Costs</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">last_update</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>table_name</th>
+      <th>table_display_name</th>
+      <th>last_update</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>3</td>
+      <td>pensiongasbschedules</td>
+      <td>Funding</td>
+      <td>2026-09-02 04:47:39</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>4</td>
+      <td>pensiongasbassumptions</td>
+      <td>Assumptions and Methods</td>
+      <td>2026-09-02 04:47:29</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>5</td>
+      <td>pensionincomestatement</td>
+      <td>Income Statement</td>
+      <td>2026-09-02 04:47:51</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>6</td>
+      <td>pensionassetallocation</td>
+      <td>Asset Allocation</td>
+      <td>2018-03-21 15:31:21</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>7</td>
+      <td>pensioninvestmentreturn</td>
+      <td>Investment Returns</td>
+      <td>2026-09-02 04:48:14</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>8</td>
+      <td>pensionactuarialcosts</td>
+      <td>Actuarial Costs</td>
+      <td>2026-09-02 04:46:55</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>9</td>
+      <td>pensionprovisions</td>
+      <td>Plan Provisions</td>
+      <td>2014-11-14 21:42:53</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>10</td>
+      <td>pensionmembership</td>
+      <td>Membership</td>
+      <td>2026-09-02 04:48:23</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>11</td>
+      <td>pensionreportingdates</td>
+      <td>Plan Reporting</td>
+      <td>2026-09-02 04:48:36</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>12</td>
+      <td>pensioneegroupbasics</td>
+      <td>Employee Group Basics</td>
+      <td>2024-01-08 18:00:05</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>13</td>
+      <td>pensionplanbasics</td>
+      <td>Plan Basics</td>
+      <td>2026-09-02 04:48:29</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>18</td>
+      <td>pensiontierbasics</td>
+      <td>Plan Group Tiers</td>
+      <td>2026-09-02 04:48:38</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>21</td>
+      <td>nationaldatappd</td>
+      <td>National Data, PPD</td>
+      <td>2026-09-02 04:48:40</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>22</td>
+      <td>nationaldatacensus</td>
+      <td>National Data, Census</td>
+      <td>2026-09-02 04:46:35</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>24</td>
+      <td>ppdstatedata</td>
+      <td>PPD State Data</td>
+      <td>2026-09-02 04:46:34</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>25</td>
+      <td>pensionnormalretirementeligibility</td>
+      <td>Normal Retirement Eligibility</td>
+      <td>2017-10-18 17:08:30</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>26</td>
+      <td>pensionnormalretirementbenefit</td>
+      <td>Normal Retirement Benefit</td>
+      <td>2017-10-18 17:08:18</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>27</td>
+      <td>pensionfinalaveragesalary</td>
+      <td>Final Average Salary</td>
+      <td>2017-10-18 17:06:35</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>28</td>
+      <td>pensionbenefitcap</td>
+      <td>Benefit Cap</td>
+      <td>2017-10-18 17:04:52</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>29</td>
+      <td>pensionearlyretirementeligibility</td>
+      <td>Early Retirement Eligibility</td>
+      <td>2017-10-18 17:05:33</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>30</td>
+      <td>pensionearlyretirementreduction</td>
+      <td>Early Retirement Reduction</td>
+      <td>2017-10-18 17:05:51</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>31</td>
+      <td>pensionemployeecontributionrate</td>
+      <td>Employee Contribution Rate</td>
+      <td>2017-10-18 17:06:09</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>32</td>
+      <td>pensioncolabenefit</td>
+      <td>COLA Benefit</td>
+      <td>2017-10-18 17:05:19</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>33</td>
+      <td>pensionretirementsystembasics</td>
+      <td>Retirement System Basics</td>
+      <td>2026-09-02 04:48:41</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>34</td>
+      <td>pensionfundingandmethods</td>
+      <td>Pension Funding and Methods</td>
+      <td>2026-09-02 04:47:20</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>35</td>
+      <td>pensionactuarialbalancesheet</td>
+      <td>Actuarial Balance Sheet</td>
+      <td>2026-09-02 04:46:44</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>36</td>
+      <td>pensionbenefitmin</td>
+      <td>Benefit Min</td>
+      <td>2017-10-18 17:05:04</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>37</td>
+      <td>pensionsystemdata</td>
+      <td>Pension System Data</td>
+      <td>2026-09-02 04:48:48</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>38</td>
+      <td>stateandlocal</td>
+      <td>State and Local Data</td>
+      <td>2026-09-02 04:48:49</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>39</td>
+      <td>pensioninvestmentperformance</td>
+      <td>Investment Data by Asset Class</td>
+      <td>2026-08-04 15:32:49</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>40</td>
+      <td>pensioninvestmentperformancedetailed</td>
+      <td>Detailed Investment Data by Asset Class</td>
+      <td>2013-10-07 12:23:45</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>41</td>
+      <td>pensioninvestmentperformancedetailed_actl</td>
+      <td>Detailed Investment Data by Asset Class (Alloc...</td>
+      <td>2018-07-27 17:30:16</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>42</td>
+      <td>pensioninvestmentperformancedetailed_bnchmrkrtrn</td>
+      <td>Detailed Investment Data by Asset Class (Bench...</td>
+      <td>2026-09-02 04:48:03</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>43</td>
+      <td>pensioninvestmentperformancedetailed_fee</td>
+      <td>Detailed Investment Data by Asset Class (Fee)</td>
+      <td>2013-10-07 12:23:45</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>44</td>
+      <td>pensioninvestmentperformancedetailed_rtrn</td>
+      <td>Detailed Investment Data by Asset Class (Return)</td>
+      <td>2013-10-07 12:23:45</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>45</td>
+      <td>pensioninvestmentperformancedetailed_trgt</td>
+      <td>Detailed Investment Data by Asset Class (Target)</td>
+      <td>2013-10-07 12:23:45</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>46</td>
+      <td>pensioninterestraterisk</td>
+      <td>Bond Duration</td>
+      <td>2020-12-21 16:01:16</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>47</td>
+      <td>pensioncreditrating</td>
+      <td>Credit Rating</td>
+      <td>2020-12-21 16:00:17</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="retrieve-pension-data">
+<h2>2. Retrieve Pension Data<a class="headerlink" href="#retrieve-pension-data" title="Link to this heading"></a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">get_dataset</span><span class="p">(</span><span class="s2">"pensionplanbasics"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ActCostRate_EndYear</th>
+      <th>ActCostRate_StartYear</th>
+      <th>AdministeringGovt</th>
+      <th>AssetAlloc_EndYear</th>
+      <th>AssetAlloc_StartYear</th>
+      <th>BenefitsWebsite</th>
+      <th>CostSharing</th>
+      <th>CostStructure</th>
+      <th>DataEndYear</th>
+      <th>DataStartYear</th>
+      <th>...</th>
+      <th>ppd_directory_listed</th>
+      <th>ppd_id</th>
+      <th>ReqCont_EndYear</th>
+      <th>ReqCont_StartYear</th>
+      <th>SocSecCovered</th>
+      <th>SocSecCovered_verbatim</th>
+      <th>source_PlanBasics</th>
+      <th>StateAbbrev</th>
+      <th>StateName</th>
+      <th>system_id</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2024.0</td>
+      <td>2001.0</td>
+      <td>0.0</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>https://www.rsa-al.gov/ers/planning-for-retire...</td>
+      <td>0.0</td>
+      <td>Multiple employer, agent plan</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>...</td>
+      <td>1.0</td>
+      <td>1</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>1.0</td>
+      <td>Plan members covered by Social Security</td>
+      <td>NaN</td>
+      <td>AL</td>
+      <td>Alabama</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>0.0</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>https://www.rsa-al.gov/trs/planning-for-retire...</td>
+      <td>1.0</td>
+      <td>Multiple employer, cost sharing plan</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>...</td>
+      <td>1.0</td>
+      <td>2</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>1.0</td>
+      <td>Plan members covered by Social Security</td>
+      <td>NaN</td>
+      <td>AL</td>
+      <td>Alabama</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>0.0</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>http://doa.alaska.gov/drb/resources/booklets.html</td>
+      <td>1.0</td>
+      <td>Multiple employer, cost sharing plan</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>...</td>
+      <td>1.0</td>
+      <td>3</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>0.0</td>
+      <td>Plan members not covered by Social Security</td>
+      <td>NaN</td>
+      <td>AK</td>
+      <td>Alaska</td>
+      <td>3.0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>0.0</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>http://doa.alaska.gov/drb/resources/booklets.html</td>
+      <td>1.0</td>
+      <td>Multiple employer, cost sharing plan</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>...</td>
+      <td>1.0</td>
+      <td>4</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>0.0</td>
+      <td>Plan members not covered by Social Security</td>
+      <td>NaN</td>
+      <td>AK</td>
+      <td>Alaska</td>
+      <td>4.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>0.0</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>http://www.psprs.com/sys_psprs/cato_ps_main.htm</td>
+      <td>0.0</td>
+      <td>Multiple employer, agent plan</td>
+      <td>2025.0</td>
+      <td>2001.0</td>
+      <td>...</td>
+      <td>1.0</td>
+      <td>5</td>
+      <td>2014.0</td>
+      <td>2001.0</td>
+      <td>1.0</td>
+      <td>Plan members covered by Social Security</td>
+      <td>NaN</td>
+      <td>AZ</td>
+      <td>Arizona</td>
+      <td>5.0</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 40 columns</p>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">get_variables</span><span class="p">(</span><span class="s2">"fy,PlanName,InvestmentReturn_5yr"</span><span class="p">,</span> <span class="mi">2015</span><span class="p">,</span> <span class="mi">2020</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>fy</th>
+      <th>PlanName</th>
+      <th>InvestmentReturn_5yr</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2015</td>
+      <td>Alabama ERS</td>
+      <td>0.0937</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2016</td>
+      <td>Alabama ERS</td>
+      <td>0.1103</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2017</td>
+      <td>Alabama ERS</td>
+      <td>0.1004</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2018</td>
+      <td>Alabama ERS</td>
+      <td>0.0900</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2019</td>
+      <td>Alabama ERS</td>
+      <td>0.0714</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="automatic-numeric-type-cleaning">
+<h2>3. Automatic Numeric Type Cleaning<a class="headerlink" href="#automatic-numeric-type-cleaning" title="Link to this heading"></a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">raw</span> <span class="o">=</span> <span class="n">ppdclient</span><span class="o">.</span><span class="n">get_variables</span><span class="p">(</span><span class="s2">"fy,InvestmentReturn_5yr"</span><span class="p">,</span> <span class="mi">2015</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="n">clean</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">raw</span><span class="o">.</span><span class="n">dtypes</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fy                      str
+InvestmentReturn_5yr    str
+dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cleaned</span> <span class="o">=</span> <span class="n">ppdclient</span><span class="o">.</span><span class="n">get_variables</span><span class="p">(</span><span class="s2">"fy,InvestmentReturn_5yr"</span><span class="p">,</span> <span class="mi">2015</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="n">clean</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">cleaned</span><span class="o">.</span><span class="n">dtypes</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fy                        int64
+InvestmentReturn_5yr    float64
+dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="search-pension-plans">
+<h2>4. Search Pension Plans<a class="headerlink" href="#search-pension-plans" title="Link to this heading"></a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">search_plans</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Teachers"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"NY"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ppd_id</th>
+      <th>PlanName</th>
+      <th>PlanFullName</th>
+      <th>StateAbbrev</th>
+      <th>StateName</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>77</td>
+      <td>New York City (NY)Teachers</td>
+      <td>Teachersâ€™ Retirement System of the City of N...</td>
+      <td>NY</td>
+      <td>New York</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>78</td>
+      <td>New York State Teachers</td>
+      <td>New York State Teachersâ€™ Retirement System</td>
+      <td>NY</td>
+      <td>New York</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="convenience-functions">
+<h2>5. Convenience Functions<a class="headerlink" href="#convenience-functions" title="Link to this heading"></a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">get_funding</span><span class="p">(</span><span class="mi">2015</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"NY"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ppd_id</th>
+      <th>fy</th>
+      <th>PlanName</th>
+      <th>ActAssets_GASB</th>
+      <th>ActLiabilities_GASB</th>
+      <th>ActFundedRatio_GASB</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>76</td>
+      <td>2015</td>
+      <td>New York City (NY) ERS</td>
+      <td>53573696.0</td>
+      <td>76678216.0</td>
+      <td>0.69868</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>76</td>
+      <td>2016</td>
+      <td>New York City (NY) ERS</td>
+      <td>56573696.0</td>
+      <td>79081184.0</td>
+      <td>0.71539</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>76</td>
+      <td>2017</td>
+      <td>New York City (NY) ERS</td>
+      <td>59573652.0</td>
+      <td>82462952.0</td>
+      <td>0.72243</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>76</td>
+      <td>2018</td>
+      <td>New York City (NY) ERS</td>
+      <td>63615892.0</td>
+      <td>85845128.0</td>
+      <td>0.74105</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>76</td>
+      <td>2019</td>
+      <td>New York City (NY) ERS</td>
+      <td>68524128.0</td>
+      <td>89230192.0</td>
+      <td>0.76795</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">returns</span> <span class="o">=</span> <span class="n">ppdclient</span><span class="o">.</span><span class="n">get_investment_returns</span><span class="p">(</span><span class="mi">2015</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"NY"</span><span class="p">)</span>
+<span class="n">returns</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ppd_id</th>
+      <th>fy</th>
+      <th>PlanName</th>
+      <th>InvestmentReturn_5yr</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>76</td>
+      <td>2015</td>
+      <td>New York City (NY) ERS</td>
+      <td>0.1112</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>76</td>
+      <td>2016</td>
+      <td>New York City (NY) ERS</td>
+      <td>0.0696</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>76</td>
+      <td>2017</td>
+      <td>New York City (NY) ERS</td>
+      <td>0.0937</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>76</td>
+      <td>2018</td>
+      <td>New York City (NY) ERS</td>
+      <td>0.0869</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>76</td>
+      <td>2019</td>
+      <td>New York City (NY) ERS</td>
+      <td>0.0683</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="data-analysis-and-visualization">
+<h2>6. Data Analysis and Visualization<a class="headerlink" href="#data-analysis-and-visualization" title="Link to this heading"></a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">annual_returns</span> <span class="o">=</span> <span class="n">returns</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"fy"</span><span class="p">)[</span><span class="s2">"InvestmentReturn_5yr"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="p">(</span><span class="n">annual_returns</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"line"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Fiscal Year"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Investment Return (%)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Average Five-Year Investment Returns in New York"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: title={'center': 'Average Five-Year Investment Returns in New York'}, xlabel='Fiscal Year', ylabel='Investment Return (%)'&gt;
+</pre></div>
+</div>
+<img alt="_images/a5bd1daa6046676ad000382e0ce9655c9a42dffec0238b5deb97d51b63b50738.png" src="_images/a5bd1daa6046676ad000382e0ce9655c9a42dffec0238b5deb97d51b63b50738.png" />
+</div>
+</div>
+<p>The results represent an unweighted average across pension plans with available data.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="ppdclient" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="changelog.html" class="btn btn-neutral float-right" title="Changelog" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, XixiPAN.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

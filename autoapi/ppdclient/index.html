@@ -1,0 +1,333 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ppdclient &mdash; ppdclient  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ppdclient.ppdclient" href="ppdclient/index.html" />
+    <link rel="prev" title="API Reference" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ppdclient
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../example.html">Getting Started with ppdclient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conduct.html">Code of Conduct</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ppdclient</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ppdclient/index.html">ppdclient.ppdclient</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#attributes">Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#package-contents">Package Contents</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.__version__"><code class="docutils literal notranslate"><span class="pre">__version__</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.list_variables"><code class="docutils literal notranslate"><span class="pre">list_variables()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.list_datasets"><code class="docutils literal notranslate"><span class="pre">list_datasets()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.last_update"><code class="docutils literal notranslate"><span class="pre">last_update()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.clean_numeric"><code class="docutils literal notranslate"><span class="pre">clean_numeric()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.get_variables"><code class="docutils literal notranslate"><span class="pre">get_variables()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.get_dataset"><code class="docutils literal notranslate"><span class="pre">get_dataset()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.search_plans"><code class="docutils literal notranslate"><span class="pre">search_plans()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.get_investment_returns"><code class="docutils literal notranslate"><span class="pre">get_investment_returns()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ppdclient.get_funding"><code class="docutils literal notranslate"><span class="pre">get_funding()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ppdclient</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API Reference</a></li>
+      <li class="breadcrumb-item active">ppdclient</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/autoapi/ppdclient/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-ppdclient">
+<span id="ppdclient"></span><h1>ppdclient<a class="headerlink" href="#module-ppdclient" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ppdclient/index.html">ppdclient.ppdclient</a></li>
+</ul>
+</div>
+</section>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ppdclient.__version__" title="ppdclient.__version__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__version__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ppdclient.list_variables" title="ppdclient.list_variables"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_variables</span></code></a>()</p></td>
+<td><p>Retrieve all available variables from the PPD API.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ppdclient.list_datasets" title="ppdclient.list_datasets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_datasets</span></code></a>()</p></td>
+<td><p>Retrieve all available datasets from the PPD API.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ppdclient.last_update" title="ppdclient.last_update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">last_update</span></code></a>()</p></td>
+<td><p>Retrieve the latest data update information from the PPD API.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ppdclient.clean_numeric" title="ppdclient.clean_numeric"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clean_numeric</span></code></a>(df, metadata)</p></td>
+<td><p>Convert numeric strings to numeric types based on</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ppdclient.get_variables" title="ppdclient.get_variables"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_variables</span></code></a>(variables, start_year, end_year[, ...])</p></td>
+<td><p>Retrieve selected variables from the PPD API.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ppdclient.get_dataset" title="ppdclient.get_dataset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_dataset</span></code></a>(dataset[, clean, plan_ids])</p></td>
+<td><p>Retrieve a complete dataset from the PPD API.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ppdclient.search_plans" title="ppdclient.search_plans"><code class="xref py py-obj docutils literal notranslate"><span class="pre">search_plans</span></code></a>([name, state])</p></td>
+<td><p>Search pension plans by name or state.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ppdclient.get_investment_returns" title="ppdclient.get_investment_returns"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_investment_returns</span></code></a>(start_year, end_year[, name, state])</p></td>
+<td><p>Retrieve five-year investment returns for public pension plans.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ppdclient.get_funding" title="ppdclient.get_funding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_funding</span></code></a>(start_year, end_year[, name, state])</p></td>
+<td><p>Retrieve pension funding data from the PPD API.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="package-contents">
+<h2>Package Contents<a class="headerlink" href="#package-contents" title="Link to this heading"></a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="ppdclient.__version__">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">__version__</span></span><a class="headerlink" href="#ppdclient.__version__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ppdclient.list_variables">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">list_variables</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ppdclient/ppdclient.html#list_variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ppdclient.list_variables" title="Link to this definition"></a></dt>
+<dd><p>Retrieve all available variables from the PPD API.
+Returns a table containing variable names, descriptions,
+data types, and associated datasets.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ppdclient.list_datasets">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">list_datasets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ppdclient/ppdclient.html#list_datasets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ppdclient.list_datasets" title="Link to this definition"></a></dt>
+<dd><p>Retrieve all available datasets from the PPD API.
+Returns a table containing dataset IDs, table names,
+and display names.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ppdclient.last_update">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">last_update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ppdclient/ppdclient.html#last_update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ppdclient.last_update" title="Link to this definition"></a></dt>
+<dd><p>Retrieve the latest data update information from the PPD API.
+Returns information about when the data was last updated.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ppdclient.clean_numeric">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">clean_numeric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ppdclient/ppdclient.html#clean_numeric"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ppdclient.clean_numeric" title="Link to this definition"></a></dt>
+<dd><p>Convert numeric strings to numeric types based on
+variable metadata while preserving text columns.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ppdclient.get_variables">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">get_variables</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">variables</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clean</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plan_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ppdclient/ppdclient.html#get_variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ppdclient.get_variables" title="Link to this definition"></a></dt>
+<dd><p>Retrieve selected variables from the PPD API.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>variables</strong> (<em>str - Comma-separated variable names to retrieve.</em>)</p></li>
+<li><p><strong>start_year</strong> (<em>int - Starting fiscal year.</em>)</p></li>
+<li><p><strong>end_year</strong> (<em>int - Ending fiscal year.</em>)</p></li>
+<li><p><strong>clean</strong> (<em>bool</em><em>, </em><em>optional - Whether to convert numeric strings to numeric types.</em><em>(</em><em>Defaults to True.</em><em>)</em>)</p></li>
+<li><p><strong>plan_ids</strong> (<em>list</em><em>, </em><em>optional - List</em><em> of </em><em>pension plan IDs to filter by.</em><em>(</em><em>If None</em><em>, </em><em>no plan ID filter is applied.</em><em>)</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pension data containing the selected variables for the specified fiscal years and pension plans.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If start_year is greater than end_year or an empty list of plan IDs is provided.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ppdclient.get_dataset">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">get_dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clean</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plan_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ppdclient/ppdclient.html#get_dataset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ppdclient.get_dataset" title="Link to this definition"></a></dt>
+<dd><p>Retrieve a complete dataset from the PPD API.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dataset</strong> (<em>str - Name</em><em> of </em><em>the dataset to retrieve.</em>)</p></li>
+<li><p><strong>clean</strong> (<em>bool</em><em>, </em><em>optional - Whether to convert numeric strings to numeric types.</em><em>(</em><em>Defaults to True.</em><em>)</em>)</p></li>
+<li><p><strong>plan_ids</strong> (<em>list</em><em>, </em><em>optional - List</em><em> of </em><em>pension plan IDs to filter by</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A DataFrame containing all variables and records from the selected dataset.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ppdclient.search_plans">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">search_plans</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ppdclient/ppdclient.html#search_plans"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ppdclient.search_plans" title="Link to this definition"></a></dt>
+<dd><p>Search pension plans by name or state.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ppdclient.get_investment_returns">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">get_investment_returns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ppdclient/ppdclient.html#get_investment_returns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ppdclient.get_investment_returns" title="Link to this definition"></a></dt>
+<dd><p>Retrieve five-year investment returns for public pension plans.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start_year</strong> (<em>int - Starting fiscal year.</em>)</p></li>
+<li><p><strong>end_year</strong> (<em>int - Ending fiscal year.</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional - Full</em><em> or </em><em>partial pension plan name.</em>)</p></li>
+<li><p><strong>state</strong> (<em>str</em><em>, </em><em>optional - State name</em><em> or </em><em>abbreviation.</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Five-year investment return data for the
+selected pension plans and fiscal years.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If no matching pension plans are found.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ppdclient.get_funding">
+<span class="sig-prename descclassname"><span class="pre">ppdclient.</span></span><span class="sig-name descname"><span class="pre">get_funding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ppdclient/ppdclient.html#get_funding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ppdclient.get_funding" title="Link to this definition"></a></dt>
+<dd><p>Retrieve pension funding data from the PPD API.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start_year</strong> (<em>int - Starting fiscal year.</em>)</p></li>
+<li><p><strong>end_year</strong> (<em>int - Ending fiscal year.</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional - Full</em><em> or </em><em>partial pension plan name.</em>)</p></li>
+<li><p><strong>state</strong> (<em>str</em><em>, </em><em>optional - State name</em><em> or </em><em>abbreviation.</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A table containing actuarial assets, actuarial liabilities, and funded ratios for selected pension plans and fiscal years.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If no matching pension plans are found.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="API Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ppdclient/index.html" class="btn btn-neutral float-right" title="ppdclient.ppdclient" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, XixiPAN.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

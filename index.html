@@ -1,0 +1,231 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ppdclient &mdash; ppdclient  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Getting Started with ppdclient" href="example.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            ppdclient
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="example.html">Getting Started with ppdclient</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conduct.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">ppdclient</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ppdclient</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ppdclient">
+<h1>ppdclient<a class="headerlink" href="#ppdclient" title="Link to this heading"></a></h1>
+<p>A Python client for the Public Plans Database (PPD) API.</p>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>ppdclient simplifies access to public pension data by
+providing convenient API query functions, automatic numeric
+type conversion, and pension plan lookup by name or state.</p>
+<p>The package returns pandas DataFrames that can be directly
+used for data analysis and visualization.</p>
+</section>
+<section id="features">
+<h2>Features<a class="headerlink" href="#features" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Access all five PPD API query types.</p></li>
+<li><p>Retrieve available variables and datasets.</p></li>
+<li><p>Query pension data by fiscal year and plan ID.</p></li>
+<li><p>Automatically convert numeric strings into numeric types.</p></li>
+<li><p>Search pension plans by name or state.</p></li>
+<li><p>Retrieve pension funding and investment return data.</p></li>
+<li><p>Handle invalid inputs, API errors, and rate limits.</p></li>
+</ul>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<p>To install the package locally, run the following command
+from the project directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync
+</pre></div>
+</div>
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<section id="import-the-package">
+<h3>Import the package<a class="headerlink" href="#import-the-package" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ppdclient</span>
+</pre></div>
+</div>
+</section>
+<section id="explore-available-data">
+<h3>Explore available data<a class="headerlink" href="#explore-available-data" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">list_variables</span><span class="p">()</span>
+<span class="n">ppdclient</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">()</span>
+<span class="n">ppdclient</span><span class="o">.</span><span class="n">last_update</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="retrieve-selected-variables">
+<h3>Retrieve selected variables<a class="headerlink" href="#retrieve-selected-variables" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">get_variables</span><span class="p">(</span>
+    <span class="s2">"fy,PlanName,InvestmentReturn_5yr"</span><span class="p">,</span>
+    <span class="mi">2015</span><span class="p">,</span> <span class="mi">2020</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="retrieve-a-dataset">
+<h3>Retrieve a dataset<a class="headerlink" href="#retrieve-a-dataset" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">get_dataset</span><span class="p">(</span><span class="s2">"pensionplanbasics"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="search-pension-plans">
+<h3>Search pension plans<a class="headerlink" href="#search-pension-plans" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">search_plans</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Teachers"</span><span class="p">)</span>
+<span class="n">ppdclient</span><span class="o">.</span><span class="n">search_plans</span><span class="p">(</span><span class="n">state</span><span class="o">=</span><span class="s2">"NY"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="retrieve-investment-returns">
+<h3>Retrieve investment returns<a class="headerlink" href="#retrieve-investment-returns" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">get_investment_returns</span><span class="p">(</span>
+    <span class="mi">2015</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"NY"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="retrieve-pension-funding-data">
+<h3>Retrieve pension funding data<a class="headerlink" href="#retrieve-pension-funding-data" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ppdclient</span><span class="o">.</span><span class="n">get_funding</span><span class="p">(</span>
+    <span class="mi">2015</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"NY"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="testing">
+<h2>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
+<p>The package uses pytest and mocked API responses for
+offline testing.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>To check code coverage:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>--cov<span class="o">=</span>ppdclient<span class="w"> </span>--cov-report<span class="o">=</span>term-missing
+</pre></div>
+</div>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<p>The package depends on the availability of the PPD API.
+Missing values are not imputed, and automatic data cleaning
+primarily focuses on numeric type conversion.</p>
+<p>Not all available API filtering options are currently
+supported.</p>
+</section>
+<section id="data-source">
+<h2>Data Source<a class="headerlink" href="#data-source" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://publicplansdata.org/">Public Plans Database</a></p></li>
+<li><p><a class="reference external" href="https://publicplansdata.org/public-plans-database/api/">API Documentation</a></p></li>
+</ul>
+</section>
+<section id="author">
+<h2>Author<a class="headerlink" href="#author" title="Link to this heading"></a></h2>
+<p>Xixi Pan</p>
+<p>Developed as a final project for QMSS G5072:
+Modern Data Structures, Columbia University.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="example.html" class="btn btn-neutral float-right" title="Getting Started with ppdclient" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, XixiPAN.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
